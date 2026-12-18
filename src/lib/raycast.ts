@@ -51,8 +51,10 @@ export async function decodeRayconfig(bytes: Uint8Array, password = ''): Promise
     if (headerLength < 1 || headerLength > 1024*1024 || 12+headerLength+16 >= bytes.length) throw new ImportError('The export header is invalid.');
     const header = json(await gunzip(bytes.subarray(12,12+headerLength),1024*1024));
     if (header.schemaVersion !== 3) throw new ImportError('This export version is not supported yet.');
-    const plain = await decryptGcm(bytes.subarray(12+headerLength),hex(header.iv,16),hex(header.salt,16),password);
-    return json(await gunzip(plain));
+    const enc = header.encryption ? object(header.encryption) : header;
+    const plain = await decryptGcm(bytes.subarray(12+headerLength),hex(enc.iv,16),hex(enc.salt,16),password);
+    const payload = json(await gunzip(plain));
+    return typeof header.appVersion === 'string' && !('appVersion' in payload) ? {...payload, appVersion: header.appVersion} : payload;
   }
   if (isGzip(bytes)) {
     const envelope = json(await gunzip(bytes));
@@ -85,9 +87,14 @@ export function parseHotkey(raw: unknown): {keyCode:number;modifiers:Modifier[]}
   return {keyCode:Number(code),modifiers:MODIFIERS.filter(m=>mods.includes(m))};
 }
 const humanize = (s: string) => s.replace(/([a-z\d])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase());
-function fallbackName(id: string, type: string, path: string): string {
-  if (type==='quicklink' || /raycastQuicklink/.test(id)) return 'Quicklink';
+const titleCase = (s: string) => humanize(s).replace(/\b\w/g,c=>c.toUpperCase());
+function fallbackName(id: string, type: string, path: string, extensions = new Map<string,string>()): string {
+  const modern=id.match(/^c:([rn]):([^:]+)::-::(.+)$/);
+  if (modern) { const command=titleCase(modern[3]).replace(/ Command$/,''); const extension=extensions.get(modern[2]); return modern[1]==='n'&&extension?`${titleCase(extension)}: ${command}`:command; }
+  if (type==='quicklink' || /raycastQuicklink|::quicklink::=::/.test(id)) return 'Quicklink';
   if (type==='systemApp' || id.includes('::=::')) { if (id==='com.openai.codex') return 'Codex'; const p=path || id.split('::=::')[1] || ''; return p.split('/').pop()?.replace(/\.app$/,'') || humanize(id.split('.').pop() || 'Application'); }
+  const ext=id.replace(/[_-]?[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i,'').match(/^extension[_-]([\w-]+)\.([\w-]+)$/);
+  if (ext) return `${titleCase(ext[1])}: ${titleCase(ext[2]).replace(/ Command$/,'')}`;
   return humanize(id.replace(/^builtin_command_/, '').replace(/^windowManagement/,'').replace(/^e:r:/,'').split('::=::')[0]) || 'Command';
 }
 export function extractKeymap(payload: unknown, name = 'Your shortcuts'): Keymap {
@@ -95,17 +102,20 @@ export function extractKeymap(payload: unknown, name = 'Your shortcuts'): Keymap
   if (!('raycast_version' in root) && !('builtin_package_rootSearch' in root) && !('builtin_package_raycastPreferences' in root) && !('settings' in root)) throw new ImportError('No Raycast settings were found in this file.');
   const shortcuts: Shortcut[]=[]; const warnings: string[]=[];
   const names=new Map<string,string>();
-  for (const entry of array(object(root.raycast_user_activity).activityInfo)) { const e=object(entry); if (str(e.key)&&str(e.title)) names.set(str(e.key),str(e.title)); }
+  const links=new Map<string,string>(); const extensions=new Map<string,string>();
+  for (const entry of [...array(object(root.raycast_user_activity).activityInfo),...array(object(root.userActivity).activityInfo)]) { const e=object(entry); if (str(e.key)&&str(e.title)) names.set(str(e.key),str(e.title)); }
   for (const entry of array(object(root.builtin_package_quicklinks).quicklinks)) { const e=object(entry); if(str(e.id)&&str(e.name)) names.set(`raycastQuicklink_${e.id}`,str(e.name)); }
+  for (const entry of array(object(root.quicklinks).quicklinks)) { const e=object(entry); const id=`c:r:quicklinks::*::quicklink::=::${str(e.id)}`; if(str(e.id)&&str(e.name)) names.set(id,str(e.name)); if(str(e.link)) links.set(id,str(e.link)); }
+  for (const entry of array(object(root.nodeExtensions).extensions)) { const e=object(entry); if(str(e.uuid)&&str(e.name)) extensions.set(str(e.uuid),str(e.name)); }
   const add=(e:Obj,raw:unknown,id:string,type:string,index:number)=>{
     if (raw===undefined || raw===null || raw==='') return;
     const hotkey=parseHotkey(raw);
     if(!hotkey){warnings.push(`An unsupported shortcut for ${fallbackName(id,type,'')} was not mapped.`);return;}
     const storedName=str(e.title)||str(e.name)||names.get(id);
-    const title=(storedName || fallbackName(id,type,str(e.path))).slice(0,160);
+    const title=(storedName || fallbackName(id,type,str(e.path),extensions)).slice(0,160);
     const category:Category=/windowManagement|window-management/.test(id+str(e.extensionId))?'window':type==='systemApp'||str(e.extensionId)==='e:r:applications'?'app':type==='quicklink'||/quicklink/i.test(id+str(e.extensionId))?'link':'command';
     const source=category==='window'?'Window Management':category==='app'?'Applications':category==='link'?'Quicklinks':'Raycast';
-    const destination=category==='link'?(str(e.url)||str(e.link)||str(e.path)):'';
+    const destination=category==='link'?(str(e.url)||str(e.link)||str(e.path)||links.get(id)||''):'';
     let resolvedTitle=title;
     if(destination&&!storedName&&title==='Quicklink') {
       try { const host=new URL(destination).hostname;resolvedTitle=host==='q.utoronto.ca'?'Quercus':host.replace(/^www\./,'')||title; } catch { /* Keep the neutral name for non-URL quicklinks. */ }

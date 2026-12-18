@@ -2,7 +2,7 @@
 
 A local-first Raycast shortcut visualizer. React, TypeScript, and Vite; a static build with no backend.
 
-Open the live app: [raycut.teddio496.workers.dev](https://raycut.teddio496.workers.dev/)
+Open the live app: [shortcuts.teddyheo.com](https://shortcuts.teddyheo.com/)
 
 ## Explore
 

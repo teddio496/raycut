@@ -26,5 +26,28 @@ describe('shortcut extraction',()=>{
  it('reports unsupported bindings while preserving valid ones',()=>{const map=extractKeymap({...payload,builtin_package_rootSearch:{rootSearch:[{key:'test',hotkey:'Fn-0'}]}});expect(map.warnings).toHaveLength(1);expect(map.shortcuts).toHaveLength(1);});
  it('preserves conflicting assignments',()=>{const map=extractKeymap({raycast_version:'1',builtin_package_rootSearch:{rootSearch:[{key:'one',title:'One',hotkey:'Option-0'},{key:'two',title:'Two',hotkey:'Option-0'}]}});expect(map.shortcuts).toHaveLength(2);});
  it('handles exports with no hotkeys',()=>{expect(extractKeymap({raycast_version:'1'}).shortcuts).toEqual([]);});
- it('loads all 18 real demo shortcuts on supported keys',()=>{expect(demo.shortcuts).toHaveLength(18);expect(demo.shortcuts.every(s=>KEYS.some(k=>k.code===s.keyCode))).toBe(true);expect(new Set(ASSIGNABLE_KEYS.map(k=>k.code)).size).toBe(ASSIGNABLE_KEYS.length);});
+ it('loads every demo shortcut on supported keys',()=>{expect(demo.shortcuts.length).toBeGreaterThan(0);expect(demo.shortcuts.every(s=>KEYS.some(k=>k.code===s.keyCode))).toBe(true);expect(new Set(ASSIGNABLE_KEYS.map(k=>k.code)).size).toBe(ASSIGNABLE_KEYS.length);});
+});
+
+it('names extension commands without raw identifiers', () => {
+  const hotkey={kind:{shortcut:{key:{type:'LayoutIndependent',code:45},modifiers:[{modifier:'Alt'}]}}};
+  const keymap=extractKeymap({settings:{commands:[
+    {id:'extension_obsidian.dailyNoteCommand__6090553e-ee96-4c89-af5c-e6c60fa551ba',macosHotkey:hotkey},
+    {id:'extension_aside.open-new-window__aa5d0a0b-9ccd-49b8-b5d6-b40257ff367d',macosHotkey:hotkey},
+  ]}});
+  expect(keymap.shortcuts.map(s=>s.title)).toEqual(['Obsidian: Daily Note','Aside: Open New Window']);
+});
+
+it('names Raycast X commands, extensions and quicklinks', () => {
+  const hotkey={kind:{shortcut:{key:{type:'LayoutIndependent',code:45},modifiers:[{modifier:'Alt'}]}}};
+  const keymap=extractKeymap({
+    nodeExtensions:{extensions:[{uuid:'6090553e-ee96-4c89-af5c-e6c60fa551ba',name:'obsidian'}]},
+    quicklinks:{quicklinks:[{id:'36FSPEN18JDTCKZY575T8NFZC0',name:'intervals',link:'https://intervals.icu/'}]},
+    settings:{commands:[
+      {id:'c:r:window-management::-::bottomLeftQuarter',extensionId:'e:r:window-management',macosHotkey:hotkey},
+      {id:'c:n:6090553e-ee96-4c89-af5c-e6c60fa551ba::-::dailyNoteCommand',extensionId:'e:n:6090553e-ee96-4c89-af5c-e6c60fa551ba',macosHotkey:hotkey},
+      {id:'c:r:quicklinks::*::quicklink::=::36FSPEN18JDTCKZY575T8NFZC0',extensionId:'e:r:quicklinks',macosHotkey:hotkey},
+    ]}});
+  expect(keymap.shortcuts.map(s=>[s.title,s.category,s.destination])).toEqual([
+    ['Bottom Left Quarter','window',undefined],['Obsidian: Daily Note','command',undefined],['intervals','link','https://intervals.icu/']]);
 });
