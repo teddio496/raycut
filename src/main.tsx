@@ -5,5 +5,4 @@ import './styles.css';
 import './theme.css';
 import './keyboard-proportions.css';
 import './overview.css';
-document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 createRoot(document.getElementById('root')!).render(<StrictMode><App/></StrictMode>);

@@ -27,33 +27,6 @@
   min-height: 580px;
   padding: 0 clamp(16px, 2.4vw, 44px) 20px;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']), :root:not([data-theme='light']) body { background: #282828; } }
-[data-theme='dark'] { color-scheme: dark; background: #282828; }
-[data-theme='dark'] body { background: #282828; }
-[data-theme='dark'] ::selection { background: #504945; }
-[data-theme='dark'] .app-shell {
-  --surface: #282828; --deck: #32302f; --panel: #3c3836;
-  --text: #ebdbb2; --secondary: #a89984; --edge: #504945;
-  --key: #1d2021; --key-hover: #3c3836; --key-edge: #141617; --key-text: #ebdbb2;
-  --bound: #3c3836; --accent: #689d6a; --accent-text: #282828;
-  --window: #3c2f25; --window-ink: #fe8019;
-  --app: #2b3330; --app-ink: #83a598;
-  --link: #3a2f33; --link-ink: #d3869b;
-  --command: #333322; --command-ink: #b8bb26;
-}
-[data-theme='dark'] .key.assigned, [data-theme='dark'] .key.assigned.app, [data-theme='dark'] .key.assigned.link, [data-theme='dark'] .key.assigned.command { color: var(--key-text); }
-[data-theme='dark'] .key.assigned.window { box-shadow: inset 0 -3px 0 #fe8019, 0 2px 0 #00000070; }
-[data-theme='dark'] .key.assigned.app { box-shadow: inset 0 -3px 0 #83a598, 0 2px 0 #00000070; }
-[data-theme='dark'] .key.assigned.link { box-shadow: inset 0 -3px 0 #d3869b, 0 2px 0 #00000070; }
-[data-theme='dark'] .key.assigned.command { box-shadow: inset 0 -3px 0 #b8bb26, 0 2px 0 #00000070; }
-[data-theme='dark'] .key:hover:not(:disabled) { border-color: #665c54; }
-[data-theme='dark'] .space-key .key-legend { color: #928374; }
-[data-theme='dark'] .dot.window { background: #fe8019; }
-[data-theme='dark'] .dot.app { background: #83a598; }
-[data-theme='dark'] .dot.link { background: #d3869b; }
-[data-theme='dark'] .dot.command { background: #b8bb26; }
-[data-theme='dark'] .import-error { background: #402d28; color: #fb4934; }
-[data-theme='dark'] .import-dialog::backdrop { background: #1d202199; }
 .topbar { height: 62px; flex-shrink: 0; border: 0; }
 .brand { font-size: 22px; letter-spacing: -1.3px; font-weight: 600; }
 .brand-icon { background: var(--key); color: var(--accent); width: 30px; height: 30px; border-radius: 7px; }
@@ -159,4 +132,33 @@ main { min-height: 0; display: flex; flex-direction: column; }
   .filter-controls { align-self: auto; margin: 0; gap: 0; }
   .filter-controls button { font-size: 8px; padding: 6px 4px; }
   .key-detail { left: 10px; right: 10px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; background: #282828; }
+  body { background: #282828; }
+  ::selection { background: #504945; }
+  .app-shell {
+    --surface: #282828; --deck: #32302f; --panel: #3c3836;
+    --text: #ebdbb2; --secondary: #a89984; --edge: #504945;
+    --key: #1d2021; --key-hover: #3c3836; --key-edge: #141617; --key-text: #ebdbb2;
+    --bound: #3c3836; --accent: #689d6a; --accent-text: #282828;
+    --window: #3c2f25; --window-ink: #fe8019;
+    --app: #2b3330; --app-ink: #83a598;
+    --link: #3a2f33; --link-ink: #d3869b;
+    --command: #333322; --command-ink: #b8bb26;
+  }
+  .key.assigned, .key.assigned.app, .key.assigned.link, .key.assigned.command { color: var(--key-text); }
+  .key.assigned.window { box-shadow: inset 0 -3px 0 #fe8019, 0 2px 0 #00000070; }
+  .key.assigned.app { box-shadow: inset 0 -3px 0 #83a598, 0 2px 0 #00000070; }
+  .key.assigned.link { box-shadow: inset 0 -3px 0 #d3869b, 0 2px 0 #00000070; }
+  .key.assigned.command { box-shadow: inset 0 -3px 0 #b8bb26, 0 2px 0 #00000070; }
+  .key:hover:not(:disabled) { border-color: #665c54; }
+  .space-key .key-legend { color: #928374; }
+  .dot.window { background: #fe8019; }
+  .dot.app { background: #83a598; }
+  .dot.link { background: #d3869b; }
+  .dot.command { background: #b8bb26; }
+  .import-error { background: #402d28; color: #fb4934; }
+  .import-dialog::backdrop { background: #1d202199; }
 }
