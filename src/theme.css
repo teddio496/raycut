@@ -27,38 +27,37 @@
   min-height: 580px;
   padding: 0 clamp(16px, 2.4vw, 44px) 20px;
 }
-.app-shell[data-finish='space-black'] {
-  --surface: #252629; --deck: #35363a; --panel: #424349;
-  --text: #e7e7ea; --secondary: #b0b2b9; --edge: #505157;
-  --key: #17181b; --key-hover: #282a30; --key-edge: #0b0c0e;
-  --bound: #3f424a; --accent: #d1d4dd; --accent-text: #202229;
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']), :root:not([data-theme='light']) body { background: #282828; } }
+[data-theme='dark'] { color-scheme: dark; background: #282828; }
+[data-theme='dark'] body { background: #282828; }
+[data-theme='dark'] ::selection { background: #504945; }
+[data-theme='dark'] .app-shell {
+  --surface: #282828; --deck: #32302f; --panel: #3c3836;
+  --text: #ebdbb2; --secondary: #a89984; --edge: #504945;
+  --key: #1d2021; --key-hover: #3c3836; --key-edge: #141617; --key-text: #ebdbb2;
+  --bound: #3c3836; --accent: #689d6a; --accent-text: #282828;
+  --window: #3c2f25; --window-ink: #fe8019;
+  --app: #2b3330; --app-ink: #83a598;
+  --link: #3a2f33; --link-ink: #d3869b;
+  --command: #333322; --command-ink: #b8bb26;
 }
-.app-shell[data-finish='midnight'] {
-  --surface: #232e3c; --deck: #344353; --panel: #405165;
-  --text: #e0e8f2; --secondary: #b0c0d2; --edge: #526378;
-  --key: #151d28; --key-hover: #273346; --key-edge: #0c121a;
-  --bound: #425771; --accent: #c0d3ea; --accent-text: #1d2b3e;
-}
-.app-shell[data-finish='starlight'] {
-  --surface: #ede7dc; --deck: #ded5c5; --panel: #f6f0e5;
-  --text: #38332c; --secondary: #756b5c; --edge: #c3b8a4;
-  --key: #2a2723; --key-hover: #3c3730; --key-edge: #171410;
-  --bound: #575044; --accent: #eee0c7; --accent-text: #423729;
-}
-body:has([data-finish='space-black']) { background: #252629; }
-body:has([data-finish='midnight']) { background: #232e3c; }
-body:has([data-finish='starlight']) { background: #ede7dc; }
+[data-theme='dark'] .key.assigned, [data-theme='dark'] .key.assigned.app, [data-theme='dark'] .key.assigned.link, [data-theme='dark'] .key.assigned.command { color: var(--key-text); }
+[data-theme='dark'] .key.assigned.window { box-shadow: inset 0 -3px 0 #fe8019, 0 2px 0 #00000070; }
+[data-theme='dark'] .key.assigned.app { box-shadow: inset 0 -3px 0 #83a598, 0 2px 0 #00000070; }
+[data-theme='dark'] .key.assigned.link { box-shadow: inset 0 -3px 0 #d3869b, 0 2px 0 #00000070; }
+[data-theme='dark'] .key.assigned.command { box-shadow: inset 0 -3px 0 #b8bb26, 0 2px 0 #00000070; }
+[data-theme='dark'] .key:hover:not(:disabled) { border-color: #665c54; }
+[data-theme='dark'] .space-key .key-legend { color: #928374; }
+[data-theme='dark'] .dot.window { background: #fe8019; }
+[data-theme='dark'] .dot.app { background: #83a598; }
+[data-theme='dark'] .dot.link { background: #d3869b; }
+[data-theme='dark'] .dot.command { background: #b8bb26; }
+[data-theme='dark'] .import-error { background: #402d28; color: #fb4934; }
+[data-theme='dark'] .import-dialog::backdrop { background: #1d202199; }
 .topbar { height: 62px; flex-shrink: 0; border: 0; }
 .brand { font-size: 22px; letter-spacing: -1.3px; font-weight: 600; }
 .brand-icon { background: var(--key); color: var(--accent); width: 30px; height: 30px; border-radius: 7px; }
 .top-actions { gap: 24px; }
-.finish-picker { display: flex; align-items: center; gap: 10px; }
-.finish-swatch { width: 17px; height: 17px; border: 1px solid #80838a70; border-radius: 50%; padding: 0; }
-.finish-swatch[aria-pressed='true'] { outline: 1px solid var(--secondary); outline-offset: 3px; }
-.finish-silver { background: #d8d9dc; }
-.finish-space-black { background: #3c3d41; }
-.finish-midnight { background: #35475e; }
-.finish-starlight { background: #e7d9bf; }
 .import-button { padding: 8px 12px; font-size: 11px; background: var(--panel); border-color: var(--edge); color: var(--text); box-shadow: none; }
 .import-button:hover { background: var(--deck); border-color: var(--secondary); }
 .import-arrow { color: var(--secondary); }
@@ -151,8 +150,6 @@ main { min-height: 0; display: flex; flex-direction: column; }
   .workspace { padding-left: 10px; padding-right: 10px; }
   .layout-label, .shortcut-total { display: none; }
   .top-actions { gap: 14px; }
-  .finish-picker { gap: 8px; }
-  .finish-swatch { width: 14px; height: 14px; }
   .brand { font-size: 19px; }
   .brand-icon { display: none; }
   .import-button { font-size: 10px; padding: 8px; }

@@ -6,7 +6,7 @@ Open the live app: [shortcuts.teddyheo.com](https://shortcuts.teddyheo.com/)
 
 ## Explore
 
-Click the keyboard’s modifier keys to toggle exact combinations. Search jumps to the matching layer. Click a key for its full name and duplicate assignments. Choose Silver, Space Black, Midnight, or Starlight with the header swatches. Open means unassigned in the imported Raycast export, not necessarily available in macOS or other apps.
+Click the keyboard’s modifier keys to toggle exact combinations. Search jumps to the matching layer. Click a key for its full name and duplicate assignments. Switch between light and dark (Gruvbox) with the header toggle; it starts from your system setting. Open means unassigned in the imported Raycast export, not necessarily available in macOS or other apps.
 
 The keyboard is US ANSI. Unrecognized modifier formats are reported instead of being silently weakened. Bindings outside this layout appear in import notes. On small screens, the keyboard scrolls horizontally.
 

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownToLine, ArrowRight, Check, CircleHelp, Command, RotateCcw, Search, X } from 'lucide-react';
+import { ArrowDownToLine, ArrowRight, Check, CircleHelp, Command, Moon, RotateCcw, Search, Sun, X } from 'lucide-react';
 import { Keyboard, type Filter } from './components/Keyboard';
 import { ShortcutIcon } from './components/ShortcutIcon';
 import { ImportDialog } from './components/ImportDialog';
@@ -14,7 +14,8 @@ const demoWithMacDefaults: Keymap = { ...demo, shortcuts: [...demo.shortcuts, ..
 const CATEGORY_LABELS = { window:'Windows',app:'Apps',link:'Links',command:'Raycast' };
 function fullestLayer(map:Keymap):Modifier[] { const counts=new Map<number,number>();for(const s of map.shortcuts){const m=mask(s.modifiers);counts.set(m,(counts.get(m)||0)+1);}return fromMask([...counts].sort((a,b)=>b[1]-a[1])[0]?.[0]??0); }
 export default function App() {
-  const [finish,setFinish]=useState('silver');
+  const [theme,setTheme]=useState<'light'|'dark'>(()=>document.documentElement.dataset.theme==='dark'?'dark':'light');
+  useEffect(()=>{document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#282828':'#e5e5e7');},[theme]);
   const [personal,setPersonal]=useState<Keymap|null>(null);
   const [view,setView]=useState<'demo'|'personal'>('demo');
   const keymap=view==='personal'&&personal?personal:demoWithMacDefaults;
@@ -100,9 +101,9 @@ export default function App() {
   function changeView(next:'demo'|'personal'){setView(next);changeLayer(next==='demo'&&defaultShortcut?defaultShortcut.modifiers:fullestLayer(next==='personal'&&personal?personal:demoWithMacDefaults));setSelected(next==='demo'?(defaultShortcut?.keyCode??null):null);setQuery('');setFilter('all');setNotice('');}
   function jump(s:Shortcut){setModifiers(s.modifiers);setSelected(s.keyCode);setFilter('all');setSearchOpen(false);setQuery('');}
   function imported(map:Keymap){setPersonal(map);setView('personal');changeLayer(fullestLayer(map));setQuery('');setFilter('all');setNotice(map.shortcuts.length?`${map.shortcuts.length} shortcuts imported`:'No assigned shortcuts in this export.');closeImport();}
-  return <div className="app-shell" data-finish={finish}>
+  return <div className="app-shell">
     <header className="topbar"><a href="/" className="brand" onClick={e=>{e.preventDefault();changeView('demo');if(importOpen)closeImport();}}><span className="brand-icon"><Command size={21} strokeWidth={1.8}/></span>RayCut</a>
-      <div className="top-actions"><div className="finish-picker" aria-label="MacBook finish">{[['silver','Silver'],['space-black','Space Black'],['midnight','Midnight'],['starlight','Starlight']].map(([value,label])=><button key={value} className={`finish-swatch finish-${value}`} title={label} aria-label={`${label} finish`} aria-pressed={finish===value} onClick={()=>setFinish(value)}/>)}</div><button ref={importTrigger} className="import-button" onClick={openImport}><ArrowDownToLine size={15}/>Import yours<ArrowRight className="import-arrow" size={15}/></button></div>
+      <div className="top-actions"><button className="icon-button theme-toggle" aria-label={theme==='dark'?'Switch to light theme':'Switch to dark theme'} title={theme==='dark'?'Light':'Dark'} onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}</button><button ref={importTrigger} className="import-button" onClick={openImport}><ArrowDownToLine size={15}/>Import yours<ArrowRight className="import-arrow" size={15}/></button></div>
     </header>
     <main>
       <LayerOverview keymap={keymap} modifiers={modifiers} selected={selected} onLayer={changeLayer} onSelect={jump} onClear={()=>setSelected(null)}/>
