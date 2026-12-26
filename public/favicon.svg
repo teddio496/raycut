@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#292a28"/><text x="32" y="45" text-anchor="middle" font-family="sans-serif" font-size="44" fill="#c8e993">⌘</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>@media (prefers-color-scheme: light){.l{stroke:#427b58}.r{fill:#d79921}}</style><path class="l" d="M40 24H16A8 8 0 1 1 24 16V48A8 8 0 1 1 16 40H48A8 8 0 1 1 40 48V24" fill="none" stroke="#8ec07c" stroke-width="8"/><path class="r" d="M36 28V16A12 12 0 1 1 48 28Z" fill="#fabd2f"/></svg>

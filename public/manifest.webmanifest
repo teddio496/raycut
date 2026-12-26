@@ -1,0 +1,17 @@
+{
+  "name": "RayCut",
+  "short_name": "RayCut",
+  "description": "Explore your Raycast shortcuts. Import your keymap privately.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#282828",
+  "theme_color": "#282828",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

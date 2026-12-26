@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownToLine, ArrowRight, Check, CircleHelp, Command, RotateCcw, Search, X } from 'lucide-react';
+import { ArrowDownToLine, ArrowRight, Check, CircleHelp, RotateCcw, Search, X } from 'lucide-react';
 import { Keyboard, type Filter } from './components/Keyboard';
 import { ShortcutIcon } from './components/ShortcutIcon';
 import { ImportDialog } from './components/ImportDialog';
@@ -100,7 +100,7 @@ export default function App() {
   function jump(s:Shortcut){setModifiers(s.modifiers);setSelected(s.keyCode);setFilter('all');setSearchOpen(false);setQuery('');}
   function imported(map:Keymap){setPersonal(map);setView('personal');changeLayer(fullestLayer(map));setQuery('');setFilter('all');setNotice(map.shortcuts.length?`${map.shortcuts.length} shortcuts imported`:'No assigned shortcuts in this export.');closeImport();}
   return <div className="app-shell">
-    <header className="topbar"><a href="/" className="brand" onClick={e=>{e.preventDefault();changeView('demo');if(importOpen)closeImport();}}><span className="brand-icon"><Command size={21} strokeWidth={1.8}/></span>RayCut</a>
+    <header className="topbar"><a href="/" className="brand" onClick={e=>{e.preventDefault();changeView('demo');if(importOpen)closeImport();}}><svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path className="brand-loop" d="M40 24H16A8 8 0 1 1 24 16V48A8 8 0 1 1 16 40H48A8 8 0 1 1 40 48V24" fill="none" strokeWidth="8"/><path className="brand-ray" d="M36 28V16A12 12 0 1 1 48 28Z"/></svg>RayCut</a>
       <div className="top-actions"><button ref={importTrigger} className="import-button" onClick={openImport}><ArrowDownToLine size={15}/>Import yours<ArrowRight className="import-arrow" size={15}/></button></div>
     </header>
     <main>

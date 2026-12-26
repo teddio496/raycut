@@ -17,6 +17,8 @@
   --bound: #42454c;
   --accent: #e6e8ed;
   --accent-text: #23262e;
+  --brand-loop: #427b58;
+  --brand-ray: #d79921;
   --line: var(--edge);
   --ink: var(--text);
   --muted: var(--secondary);
@@ -28,8 +30,10 @@
   padding: 0 clamp(16px, 2.4vw, 44px) 20px;
 }
 .topbar { height: 62px; flex-shrink: 0; border: 0; }
-.brand { font-size: 22px; letter-spacing: -1.3px; font-weight: 600; }
-.brand-icon { background: var(--key); color: var(--accent); width: 30px; height: 30px; border-radius: 7px; }
+.brand { gap: 9px; font-size: 22px; letter-spacing: -0.03em; font-weight: 700; }
+.brand-mark { width: 26px; height: 26px; flex-shrink: 0; }
+.brand-loop { stroke: var(--brand-loop); }
+.brand-ray { fill: var(--brand-ray); }
 .top-actions { gap: 24px; }
 .import-button { padding: 8px 12px; font-size: 11px; background: var(--panel); border-color: var(--edge); color: var(--text); box-shadow: none; }
 .import-button:hover { background: var(--deck); border-color: var(--secondary); }
@@ -123,8 +127,8 @@ main { min-height: 0; display: flex; flex-direction: column; }
   .workspace { padding-left: 10px; padding-right: 10px; }
   .layout-label, .shortcut-total { display: none; }
   .top-actions { gap: 14px; }
-  .brand { font-size: 19px; }
-  .brand-icon { display: none; }
+  .brand { font-size: 19px; gap: 7px; }
+  .brand-mark { width: 22px; height: 22px; }
   .import-button { font-size: 10px; padding: 8px; }
   .keyboard-bottom { flex-direction: row; align-items: center; gap: 6px; }
   .category-legend { gap: 8px; }
@@ -143,6 +147,7 @@ main { min-height: 0; display: flex; flex-direction: column; }
     --text: #ebdbb2; --secondary: #a89984; --edge: #504945;
     --key: #1d2021; --key-hover: #3c3836; --key-edge: #141617; --key-text: #ebdbb2;
     --bound: #3c3836; --accent: #689d6a; --accent-text: #282828;
+    --brand-loop: #8ec07c; --brand-ray: #fabd2f;
     --window: #3c2f25; --window-ink: #fe8019;
     --app: #2b3330; --app-ink: #83a598;
     --link: #3a2f33; --link-ink: #d3869b;
